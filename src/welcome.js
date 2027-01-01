@@ -1,5 +1,5 @@
-import { greet } from "./greet.js";
+import { hello } from "./greet.js";
 
 export function welcome(name) {
-  return `${greet(name)} ようこそ。`;
+  return `${hello(name)} ようこそ。`;
 }
