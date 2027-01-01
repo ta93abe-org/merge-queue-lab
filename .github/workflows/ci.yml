@@ -1,0 +1,17 @@
+name: CI
+on:
+  pull_request:
+  merge_group:
+permissions:
+  contents: read
+jobs:
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: git log --oneline -6
+      - run: npm test
+      - name: キューの並行実行を観察するための待ち時間
+        if: github.event_name == 'merge_group'
+        run: sleep 60
